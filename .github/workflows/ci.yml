@@ -36,7 +36,7 @@ jobs:
       - name: Ground-truth evaluation
         run: make eval
       - name: Pipeline smoke run
-        run: python -m inventory_agent run --notifier file
+        run: PYTHONPATH=src python -m inventory_agent run --notifier file
       - name: Upload run reports
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
