@@ -22,7 +22,7 @@ jobs:
         run: |
           make data
           make dbt
-          python -m inventory_agent run --notifier file
+          PYTHONPATH=src python -m inventory_agent run --notifier file
           cat reports/latest_run.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
