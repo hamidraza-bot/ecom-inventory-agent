@@ -24,7 +24,7 @@ jobs:
           make dbt
           PYTHONPATH=src python -m inventory_agent run --notifier file
           cat reports/latest_run.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: latest_run
           path: |

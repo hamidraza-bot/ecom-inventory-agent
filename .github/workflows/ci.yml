@@ -39,7 +39,7 @@ jobs:
         run: PYTHONPATH=src python -m inventory_agent run --notifier file
       - name: Upload run reports
         if: matrix.python-version == '3.12'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: inventory-reports
           path: reports/
