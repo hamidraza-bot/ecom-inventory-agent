@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecom-inventory-agent"
+version = "1.0.0"
+description = "Inventory Intelligence Agent: stockout risk, reorder quantities and human-approved PO drafts for e-commerce sellers"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Hamid Raza" }]
+keywords = ["inventory", "ai-agent", "dbt", "duckdb", "streamlit", "n8n", "ecommerce"]
+dependencies = [
+  "pandas>=2.2,<3",
+  "numpy>=1.26,<3",
+  "pydantic>=2.7,<3",
+  "duckdb>=1.1,<2",
+  "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+warehouse = ["dbt-core>=1.10,<1.12", "dbt-duckdb>=1.10,<1.12"]
+dashboard = ["streamlit>=1.45,<2", "plotly>=5.22,<7"]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.50"]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
+
+[project.scripts]
+inventory-agent = "inventory_agent.cli:main"
+
+[project.urls]
+Repository = "https://github.com/hamidraza-bot/ecom-inventory-agent"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

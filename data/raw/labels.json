@@ -1,0 +1,152 @@
+[
+ {
+  "asin": "B00000XYZ",
+  "scenario": "dirty_duplicates",
+  "should_flag": false
+ },
+ {
+  "asin": "B00001XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00002XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00003XYZ",
+  "scenario": "overstock",
+  "should_flag": false
+ },
+ {
+  "asin": "B00004XYZ",
+  "scenario": "healthy",
+  "should_flag": false
+ },
+ {
+  "asin": "B00005XYZ",
+  "scenario": "healthy",
+  "should_flag": false
+ },
+ {
+  "asin": "B00006XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00007XYZ",
+  "scenario": "healthy",
+  "should_flag": false
+ },
+ {
+  "asin": "B00008XYZ",
+  "scenario": "overstock",
+  "should_flag": false
+ },
+ {
+  "asin": "B00009XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00010XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00011XYZ",
+  "scenario": "healthy",
+  "should_flag": false
+ },
+ {
+  "asin": "B00012XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00013XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00014XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00015XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00016XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00017XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00018XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00019XYZ",
+  "scenario": "healthy",
+  "should_flag": false
+ },
+ {
+  "asin": "B00020XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00021XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00022XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00023XYZ",
+  "scenario": "dirty_nulls_negatives",
+  "should_flag": false
+ },
+ {
+  "asin": "B00024XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00025XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00026XYZ",
+  "scenario": "overstock",
+  "should_flag": false
+ },
+ {
+  "asin": "B00027XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00028XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ },
+ {
+  "asin": "B00029XYZ",
+  "scenario": "stockout",
+  "should_flag": true
+ }
+]

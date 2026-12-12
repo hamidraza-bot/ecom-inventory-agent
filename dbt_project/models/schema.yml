@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: stg_products
+    description: Cleaned product master (price>0, lead time>0).
+    columns:
+      - {name: asin, tests: [not_null, unique]}
+      - name: supplier
+        tests:
+          - accepted_values:
+              arguments: {values: ["Shenzhen Goods Co", "Yiwu Trading", "Ningbo Supply", "Dongguan Makers"]}
+  - name: stg_daily_sales
+    description: Deduped daily sales; null/negative units removed.
+    columns:
+      - {name: units_sold, tests: [not_null]}
+      - name: asin
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_products'), field: asin}
+  - name: stg_inventory_snapshots
+    description: Deduped non-negative inventory snapshots.
+  - name: stg_ad_spend
+    description: Deduped ad spend.
+  - name: mart_daily_product_performance
+    description: One row per product-day with margin, ACOS, TACOS.
+    columns:
+      - {name: asin, tests: [not_null]}
+  - name: mart_inventory_status
+    description: One row per product with latest stock, 7d/30d velocity and 30d economics.
+    columns:
+      - {name: asin, tests: [not_null, unique]}
+      - {name: units_on_hand, tests: [not_null]}

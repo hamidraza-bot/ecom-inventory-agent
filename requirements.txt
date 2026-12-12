@@ -1,0 +1,10 @@
+# Runtime + dashboard + dbt warehouse (pinned ranges: unpinned dbt broke installs)
+pandas>=2.2,<3
+numpy>=1.26,<3
+pydantic>=2.7,<3
+duckdb>=1.1,<2
+dbt-core>=1.10,<1.12
+dbt-duckdb>=1.10,<1.12
+pyyaml>=6,<7
+streamlit>=1.45,<2
+plotly>=5.22,<7

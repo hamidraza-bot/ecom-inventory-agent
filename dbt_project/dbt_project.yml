@@ -1,0 +1,12 @@
+name: inventory
+version: "1.0"
+profile: inventory
+model-paths: [models]
+test-paths: [tests]
+vars:
+  raw_dir: ../data/raw
+  fee_rate: 0.15
+models:
+  inventory:
+    staging: {+materialized: view}
+    marts: {+materialized: table}

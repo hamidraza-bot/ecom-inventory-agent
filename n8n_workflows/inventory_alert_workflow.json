@@ -1,0 +1,187 @@
+{
+  "name": "Inventory Intelligence Agent \u2014 Daily Alert",
+  "nodes": [
+    {
+      "id": "3ecf359a-5c3c-5dce-b49b-f5024f586a39",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -220
+      ],
+      "parameters": {
+        "content": "## Setup\\n1. Set the repo path in **Run pipeline** (self-hosted n8n with the repo + venv).\\n2. Attach your Telegram credential + chat ID in **Send Telegram summary**.\\n3. The agent only proposes POs \u2014 approve via dashboard/CLI. Alerts are idempotent (24h).",
+        "height": 180,
+        "width": 520
+      }
+    },
+    {
+      "id": "d82570b9-f75c-5ac4-a8c5-30805975120a",
+      "name": "Daily 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7aa342d3-1935-5067-ac72-88ff3938175c",
+      "name": "Run pipeline",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "command": "cd /path/to/ecom-inventory-agent && PYTHONPATH=src python -m inventory_agent run --notifier file >/dev/null && cat reports/latest_run.json"
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "4d748e26-a781-5886-b7ff-42ffa63811b5",
+      "name": "Parse report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Parse reports/latest_run.json (stdout of the execute node) and build a summary.\nconst raw = $input.first().json.stdout || '';\nconst report = JSON.parse(raw);\nconst lines = [\n  `\ud83d\udce6 Inventory Agent \u2014 ${report.flagged} product(s) need attention`,\n  `Risk: ${JSON.stringify(report.risk_counts)}`,\n  `Draft PO: ${report.total_suggested_units.toLocaleString()} units, est. $${Number(report.estimated_po_cost).toLocaleString()}`,\n  `Gap revenue at risk: $${Number(report.gap_revenue_at_risk).toLocaleString()}`,\n  'Human approval required \u2014 nothing was ordered automatically.'\n];\nreturn [{ json: { ...report, summary: lines.join('\\n') } }];"
+      }
+    },
+    {
+      "id": "aa5d0306-61e0-5935-bf0c-6122ce16cc64",
+      "name": "Any flagged?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "flagged-check",
+              "leftValue": "={{ $json.flagged }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "da0425e0-f692-5dee-b632-b54cabb9af76",
+      "name": "Send Telegram summary",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        -80
+      ],
+      "parameters": {
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.summary }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "9f85fd21-3283-578f-ae69-3d5329e20875",
+      "name": "Log no-op",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        120
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Daily 08:00": {
+      "main": [
+        [
+          {
+            "node": "Run pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run pipeline": {
+      "main": [
+        [
+          {
+            "node": "Parse report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse report": {
+      "main": [
+        [
+          {
+            "node": "Any flagged?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any flagged?": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log no-op",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

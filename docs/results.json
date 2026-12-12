@@ -1,0 +1,9 @@
+{
+ "injected_stockouts": 20,
+ "detected": 20,
+ "false_positives": 0,
+ "false_negatives": 0,
+ "true_negatives": 10,
+ "precision": 1.0,
+ "recall": 1.0
+}
